@@ -42,7 +42,7 @@
       },
       {
         "id": "dashboard_grimmerie",
-        "show_in_sidebar": false,
+        "show_in_sidebar": true,
         "icon": "mdi:book-open-page-variant-outline",
         "title": "Grimmerie",
         "require_admin": false,

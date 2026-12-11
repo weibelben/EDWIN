@@ -293,7 +293,7 @@
                 },
                 {
                   "type": "tile",
-                  "entity": "switch.discus_tank_lights",
+                  "entity": "switch.discus_tank_light",
                   "name": "Discus Lights",
                   "icon": "mdi:ceiling-light",
                   "vertical": false,

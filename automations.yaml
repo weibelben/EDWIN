@@ -522,10 +522,10 @@
           entity_id: switch.attic_vents
   mode: single
 - id: '1734044661267'
-  alias: 0545 Christmas Lights On Weekday Mornings
+  alias: 0600 Christmas Lights On Weekday Mornings
   description: ''
   triggers:
-  - at: 05:45
+  - at: 06:00
     trigger: time
   conditions:
   - condition: time
@@ -1173,10 +1173,10 @@
       - light.bookshelf_light
   mode: single
 - id: '1765931653434'
-  alias: 2300 Xmas Tree Off
+  alias: 2200 Xmas Tree Off
   description: Turns off xmas tree lights at 11PM
   triggers:
-  - at: '23:00:00'
+  - at: '22:00:00'
     trigger: time
   conditions: []
   actions:

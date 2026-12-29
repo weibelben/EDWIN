@@ -606,14 +606,14 @@
   description: Sets different colors based on time of day when primary bedroom switch
     is turned on, turns off lamps when switch is turned off
   triggers:
-  - entity_id: switch.primary_bedroom_lamps
+  - entity_id: light.primary_bedroom_lamps_switch
     trigger: state
   conditions: []
   actions:
   - choose:
     - conditions:
       - condition: state
-        entity_id: switch.primary_bedroom_lamps
+        entity_id: light.primary_bedroom_lamps_switch
         state: 'on'
       sequence:
       - target:
@@ -621,7 +621,7 @@
         action: script.turn_on
     - conditions:
       - condition: state
-        entity_id: switch.primary_bedroom_lamps
+        entity_id: light.primary_bedroom_lamps_switch
         state: 'off'
       sequence:
       - action: light.turn_off
@@ -873,7 +873,7 @@
       sequence:
       - target:
           entity_id:
-          - switch.mudroom_lights
+          - light.mudroom_lights
         action: switch.toggle
         data: {}
     - conditions:
@@ -979,7 +979,7 @@
       sequence:
       - target:
           entity_id:
-          - switch.mudroom_lights
+          - light.mudroom_lights
         action: switch.toggle
         data: {}
     - conditions:
@@ -989,7 +989,7 @@
       - action: switch.toggle
         data: {}
         target:
-          entity_id: switch.downstairs_hallway
+          entity_id: light.downstairs_hallway
   mode: single
 - id: '1760996042784'
   alias: House Front Lights Control (Garage Switch)
@@ -1155,7 +1155,7 @@
     at: '21:30:00'
   conditions:
   - condition: state
-    entity_id: switch.primary_bedroom_lamps
+    entity_id: light.primary_bedroom_lamps_switch
     state: 'on'
   actions:
   - action: script.custom_bedroom_lamps_on
@@ -1317,9 +1317,9 @@
   mode: single
 - id: '1773359202861'
   alias: Rear Basement Entrance Light
-  description: Syncs light.rear_basement_entrance with switch.basement_back_door
+  description: Syncs light.rear_basement_entrance with light.basement_back_door
   triggers:
-  - entity_id: switch.basement_back_door
+  - entity_id: light.basement_back_door
     trigger: state
     to:
     - 'on'
@@ -1437,19 +1437,19 @@
   description: Different actions for each button
   triggers:
   - entity_id:
-    - event.rec_room_button_1
+    - event.rec_room_rec_room_button_1
     trigger: state
     id: button_1
   - entity_id:
-    - event.rec_room_button_2
+    - event.rec_room_rec_room_button_2
     trigger: state
     id: button_2
   - entity_id:
-    - event.rec_room_button_3
+    - event.rec_room_rec_room_button_3
     trigger: state
     id: button_3
   - entity_id:
-    - switch.rec_room_rec_room_switch
+    - light.rec_room_button
     trigger: state
     id: button_4
   conditions:

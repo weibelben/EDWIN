@@ -11,17 +11,17 @@
       },
       {
         "id": "e3989b59450348a992fdff243eae1340",
-        "url": "/local/community/slider-button-card/slider-button-card.js?v=4987940331130",
+        "url": "/local/community/slider-button-card/slider-button-card.js?v=498794033-v1.13.1",
         "type": "module"
       },
       {
         "id": "a8d7d57fcc254251ab691590edf0c92b",
-        "url": "/local/community/lovelace-mushroom/mushroom.js?v=444350375-v5.4.0",
+        "url": "/local/community/lovelace-mushroom/mushroom.js?v=444350375-v5.5.1",
         "type": "module"
       },
       {
         "id": "5293a19b5acd484e9131707fbdb5500d",
-        "url": "/local/community/apexcharts-card/apexcharts-card.js?v=331701152-v2.5.1",
+        "url": "/local/community/apexcharts-card/apexcharts-card.js?v=331701152-v3.2.0",
         "type": "module"
       },
       {
@@ -36,7 +36,7 @@
       },
       {
         "id": "561f8d60424149a296a7b81cb3ccfb36",
-        "url": "/local/community/mini-graph-card/mini-graph-card-bundle.js?v=1512800620130",
+        "url": "/local/community/mini-graph-card/mini-graph-card-bundle.js?v=151280062-v0.14.1",
         "type": "module"
       }
     ]

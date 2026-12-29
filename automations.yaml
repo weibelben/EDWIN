@@ -84,7 +84,7 @@
       entity_id:
       - light.bedside_lamp_south
   - delay:
-      minutes: 29
+      minutes: 5
   - action: light.turn_off
     target:
       entity_id:
@@ -408,13 +408,13 @@
   alias: Primary Bedroom Fan Control Switch
   description: Turn the primary bedroom fan on or off depending on switch state
   triggers:
-  - entity_id: switch.primary_bedroom_fan
+  - entity_id: light.primary_bedroom_fan_switch
     trigger: state
   actions:
   - choose:
     - conditions:
       - condition: state
-        entity_id: switch.primary_bedroom_fan
+        entity_id: light.primary_bedroom_fan_switch
         state: 'on'
       sequence:
       - action: retry.actions
@@ -426,7 +426,7 @@
               entity_id: fan.primary_bedroom_fan
     - conditions:
       - condition: state
-        entity_id: switch.primary_bedroom_fan
+        entity_id: light.primary_bedroom_fan_switch
         state: 'off'
       sequence:
       - action: retry.actions
@@ -478,7 +478,7 @@
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.primary_bedroom_fan
+          entity_id: light.primary_bedroom_fan_switch
   - action: retry.actions
     data:
       retries: 10
@@ -1188,21 +1188,6 @@
         target:
           entity_id: switch.back_deck_splitter_socket_1
   mode: single
-- id: '1766112696061'
-  alias: 1800 Ben Office Lamps Off
-  description: At 1800, turn off office lamps
-  triggers:
-  - at: '18:00:00'
-    trigger: time
-  actions:
-  - action: retry.actions
-    data:
-      retries: 10
-      sequence:
-      - action: homeassistant.turn_off
-        target:
-          entity_id: switch.ben_s_office_lamps
-  mode: single
 - id: '1768697294695'
   alias: Ben's Office 4 Button Controller
   description: Different actions for each button
@@ -1445,7 +1430,7 @@
   actions:
   - action: switch.toggle
     target:
-      entity_id: switch.primary_bedroom_fan
+      entity_id: light.primary_bedroom_fan_switch
   mode: single
 - id: '1791947969292'
   alias: Rec Room 4 Button Controller

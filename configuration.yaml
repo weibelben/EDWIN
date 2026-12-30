@@ -14,3 +14,18 @@ scene: !include scenes.yaml
 
 shell_command:
   intervals_backfill: "python3 /config/scripts/intervals_to_ha.py"
+
+group:
+  holiday_lights:
+    name: Holiday Lights
+    entities:
+    - switch.north_garage_entrance
+    - switch.garage_north_bay_ceiling_outlet
+    - switch.rear_garage_outlet
+    - light.mudroom_front_deck_lights
+    - light.garage_driveway_lights_switch
+    - switch.outside_exterior_mudroom_north
+    - switch.exterior_mudroom_south
+    - switch.back_deck_socket
+    - switch.porch_christmas_lights
+    - switch.fangorn_sphere_lights

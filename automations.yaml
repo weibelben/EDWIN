@@ -33,8 +33,8 @@
   - action: homeassistant.turn_on
     target:
       entity_id:
-      - switch.driveway_lights
-      - switch.mudroom_deck_lights
+      - light.garage_driveway_lights_switch
+      - light.mudroom_front_deck_lights
   mode: single
 - id: '1707096114972'
   alias: 2200 Lights OFF
@@ -104,8 +104,8 @@
   - action: homeassistant.turn_off
     target:
       entity_id:
-      - switch.driveway_lights
-      - switch.mudroom_deck_lights
+      - light.garage_driveway_lights_switch
+      - light.mudroom_front_deck_lights
   mode: single
 - id: '1707181435220'
   alias: 00 Sunrise + 1h
@@ -277,8 +277,8 @@
           entity_id:
           - switch.china_hutch_socket_1
           - switch.tv_armoire_lamp
-          - switch.driveway_lights
-          - switch.mudroom_deck_lights
+          - light.garage_driveway_lights_switch
+          - light.mudroom_front_deck_lights
           - switch.kitchen_counter_lamp
           - switch.ship_lights
   mode: single
@@ -303,14 +303,14 @@
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.driveway_lights
+          entity_id: light.garage_driveway_lights_switch
   - action: retry.actions
     data:
       retries: 10
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.garage_lights_switch
+          entity_id: light.garage_interior
   - action: retry.actions
     data:
       retries: 10
@@ -324,7 +324,7 @@
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.mudroom_deck_lights
+          entity_id: light.mudroom_front_deck_lights
   - action: retry.actions
     data:
       retries: 10
@@ -539,7 +539,7 @@
   - action: homeassistant.turn_on
     target:
       entity_id:
-      - switch.holiday_lights
+      - group.holiday_lights
       - switch.back_deck_splitter_socket_1
   mode: single
 - id: '1734044914295'
@@ -554,7 +554,7 @@
   - action: homeassistant.turn_off
     target:
       entity_id:
-      - switch.holiday_lights
+      - group.holiday_lights
   mode: single
 - id: '1734045064180'
   alias: 0630 Christmas Lights On Weekend Mornings
@@ -571,7 +571,7 @@
   - action: homeassistant.turn_on
     target:
       entity_id:
-      - switch.holiday_lights
+      - group.holiday_lights
       - switch.back_deck_splitter_socket_1
   mode: single
 - id: '1734045226921'
@@ -586,7 +586,7 @@
   - action: homeassistant.turn_on
     target:
       entity_id:
-      - switch.holiday_lights
+      - group.holiday_lights
   mode: single
 - id: '1734045312680'
   alias: 2230 Christmas Lights Off Evenings
@@ -599,7 +599,7 @@
   - action: homeassistant.turn_off
     target:
       entity_id:
-      - switch.holiday_lights
+      - group.holiday_lights
   mode: single
 - id: '1742312770194'
   alias: Primary Bedroom Lamps Control Switch
@@ -641,17 +641,42 @@
     type: remote_button_short_press
     subtype: remote_button_short_press
     trigger: device
+    id: short
   - device_id: 83a1e8a55f28b87fd08f8b3a65586c5e
     domain: zha
     type: remote_button_short_press
     subtype: remote_button_short_press
     trigger: device
+    id: short
+  - device_id: 4f36e7aa614370e3891d01120fd1a39b
+    domain: zha
+    type: remote_button_long_press
+    subtype: remote_button_long_press
+    trigger: device
+    id: long
+  - device_id: 83a1e8a55f28b87fd08f8b3a65586c5e
+    domain: zha
+    type: remote_button_long_press
+    subtype: remote_button_long_press
+    trigger: device
+    id: long
   conditions: []
   actions:
-  - type: toggle
-    device_id: fef9aceb3d770bb4fddd92d9e338f590
-    entity_id: f48672987a86357f7b6767c98f540dc6
-    domain: switch
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: short
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.primary_bedroom_lamps_switch
+    - conditions:
+      - condition: trigger
+        id: long
+      sequence:
+      - action: light.toggle
+        target:
+          entity_id: light.primary_bedroom_fan_switch
   mode: single
 - id: '1753414170752'
   alias: Water Alarm Notifications
@@ -853,19 +878,19 @@
       - choose:
         - conditions:
           - condition: state
-            entity_id: switch.mudroom_deck_lights
+            entity_id: light.mudroom_front_deck_lights
             state: 'off'
           sequence:
           - target:
               entity_id:
-              - switch.holiday_lights
-            action: switch.turn_on
+              - group.holiday_lights
+            action: homeassistant.turn_on
             data: {}
         default:
         - target:
             entity_id:
-            - switch.holiday_lights
-          action: switch.turn_off
+            - group.holiday_lights
+          action: homeassistant.turn_off
           data: {}
     - conditions:
       - condition: trigger
@@ -874,7 +899,7 @@
       - target:
           entity_id:
           - light.mudroom_lights
-        action: switch.toggle
+        action: light.toggle
         data: {}
     - conditions:
       - condition: trigger
@@ -882,7 +907,7 @@
       sequence:
       - target:
           entity_id: light.aquarium_lights
-        action: switch.toggle
+        action: light.toggle
         data: {}
     - conditions:
       - condition: trigger
@@ -891,7 +916,7 @@
       - target:
           entity_id:
           - light.mudroom_landing_controller
-        action: switch.toggle
+        action: light.toggle
         data: {}
   mode: single
 - id: '1760330473466'
@@ -959,19 +984,19 @@
       - choose:
         - conditions:
           - condition: state
-            entity_id: switch.mudroom_deck_lights
+            entity_id: light.mudroom_front_deck_lights
             state: 'off'
           sequence:
           - target:
               entity_id:
-              - switch.holiday_lights
-            action: switch.turn_on
+              - group.holiday_lights
+            action: homeassistant.turn_on
             data: {}
         default:
         - target:
             entity_id:
-            - switch.holiday_lights
-          action: switch.turn_off
+            - group.holiday_lights
+          action: homeassistant.turn_off
           data: {}
     - conditions:
       - condition: trigger
@@ -980,13 +1005,13 @@
       - target:
           entity_id:
           - light.mudroom_lights
-        action: switch.toggle
+        action: light.toggle
         data: {}
     - conditions:
       - condition: trigger
         id: button_3
       sequence:
-      - action: switch.toggle
+      - action: light.toggle
         data: {}
         target:
           entity_id: light.downstairs_hallway
@@ -996,54 +1021,54 @@
   description: Turn on and off the mudroom and garage front lights from the garage
     switch
   triggers:
-  - entity_id: switch.driveway_lights
+  - entity_id: light.garage_driveway_lights_switch
     trigger: state
   conditions: []
   actions:
   - choose:
     - conditions:
       - condition: state
-        entity_id: switch.driveway_lights
+        entity_id: light.garage_driveway_lights_switch
         state: 'on'
       sequence:
       - action: homeassistant.turn_on
         target:
-          entity_id: switch.mudroom_deck_lights
+          entity_id: light.mudroom_front_deck_lights
     - conditions:
       - condition: state
-        entity_id: switch.driveway_lights
+        entity_id: light.garage_driveway_lights_switch
         state: 'off'
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.mudroom_deck_lights
+          entity_id: light.mudroom_front_deck_lights
   mode: single
 - id: '1760996443061'
   alias: House Front Lights Control (Mudroom Switch)
   description: Turn on and off the mudroom and garage front lights from the mudroom
     switch
   triggers:
-  - entity_id: switch.mudroom_deck_lights
+  - entity_id: light.mudroom_front_deck_lights
     trigger: state
   conditions: []
   actions:
   - choose:
     - conditions:
       - condition: state
-        entity_id: switch.mudroom_deck_lights
+        entity_id: light.mudroom_front_deck_lights
         state: 'on'
       sequence:
       - action: homeassistant.turn_on
         target:
-          entity_id: switch.driveway_lights
+          entity_id: light.garage_driveway_lights_switch
     - conditions:
       - condition: state
-        entity_id: switch.mudroom_deck_lights
+        entity_id: light.mudroom_front_deck_lights
         state: 'off'
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.driveway_lights
+          entity_id: light.garage_driveway_lights_switch
   mode: single
 - id: '1761104471498'
   alias: Waste Management Pickup Day Moved Notification

@@ -50,7 +50,7 @@
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.discus_tank_light
+          entity_id: light.aquarium_lights
   mode: single
 - id: '1707096432929'
   alias: Ben Wakeup Lamp
@@ -122,7 +122,7 @@
       sequence:
       - action: homeassistant.turn_on
         target:
-          entity_id: switch.discus_tank_light
+          entity_id: light.aquarium_lights
   mode: single
 - id: '1707181482752'
   alias: Sunset + 30 Off
@@ -164,7 +164,7 @@
     trigger: state
   conditions:
   - condition: state
-    entity_id: switch.back_deck_light
+    entity_id: light.kitchen_back_deck
     state: 'off'
   actions:
   - action: retry.actions
@@ -173,7 +173,7 @@
       sequence:
       - action: homeassistant.turn_on
         target:
-          entity_id: switch.back_deck_light
+          entity_id: light.kitchen_back_deck
   - delay:
       hours: 0
       minutes: 2
@@ -185,7 +185,7 @@
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.back_deck_light
+          entity_id: light.kitchen_back_deck
   mode: single
 - id: '1714941753435'
   alias: Recycle Poor Quality Air
@@ -355,7 +355,7 @@
       - action: homeassistant.turn_on
         target:
           entity_id:
-          - switch.discus_tank_light
+          - light.aquarium_lights
   mode: single
 - id: '1718502183475'
   alias: 01 Sunrise Plus 3h Lights Off
@@ -373,7 +373,7 @@
       - action: homeassistant.turn_off
         target:
           entity_id:
-          - switch.discus_tank_light
+          - light.aquarium_lights
   mode: single
 - id: '1718503016252'
   alias: Rec Room Grow Light
@@ -502,7 +502,7 @@
       sequence:
       - action: homeassistant.turn_on
         target:
-          entity_id: switch.attic_vents
+          entity_id: light.attic_attic_vents
   mode: single
 - id: '1734041025094'
   alias: Attic Vents Off
@@ -519,7 +519,7 @@
       sequence:
       - action: homeassistant.turn_off
         target:
-          entity_id: switch.attic_vents
+          entity_id: light.attic_attic_vents
   mode: single
 - id: '1734044661267'
   alias: 0600 Christmas Lights On Weekday Mornings
@@ -823,19 +823,19 @@
   description: Different actions for each button
   triggers:
   - entity_id:
-    - event.levds_scnctl_b2ed_stateless_programmable_switch_1
+    - event.top_of_stairs_controller_button_1
     trigger: state
     id: button_1
   - entity_id:
-    - event.levds_scnctl_b2ed_stateless_programmable_switch_2
+    - event.top_of_stairs_controller_button_2
     trigger: state
     id: button_2
   - entity_id:
-    - event.levds_scnctl_b2ed_stateless_programmable_switch_3
+    - event.top_of_stairs_controller_button_3
     trigger: state
     id: button_3
   - entity_id:
-    - switch.top_of_stairs_controller
+    - light.top_of_stairs_controller
     trigger: state
     id: button_4
   conditions:
@@ -881,7 +881,7 @@
         id: button_3
       sequence:
       - target:
-          entity_id: switch.discus_tank_light
+          entity_id: light.aquarium_lights
         action: switch.toggle
         data: {}
     - conditions:
@@ -890,7 +890,7 @@
       sequence:
       - target:
           entity_id:
-          - switch.landing_chandelier
+          - light.mudroom_landing_controller
         action: switch.toggle
         data: {}
   mode: single
@@ -898,14 +898,14 @@
   alias: Guest Bedroom Lamps Control Switch
   description: Control the bedside lamps in the guest bedroom
   triggers:
-  - entity_id: switch.guest_bedroom_lamps
+  - entity_id: light.guest_bedroom_lamps
     trigger: state
   conditions: []
   actions:
   - choose:
     - conditions:
       - condition: state
-        entity_id: switch.guest_bedroom_lamps
+        entity_id: light.guest_bedroom_lamps
         state: 'on'
       sequence:
       - target:
@@ -915,7 +915,7 @@
         action: homeassistant.turn_on
     - conditions:
       - condition: state
-        entity_id: switch.guest_bedroom_lamps
+        entity_id: light.guest_bedroom_lamps
         state: 'off'
       sequence:
       - target:
@@ -929,19 +929,19 @@
   description: Different actions for each button
   triggers:
   - entity_id:
-    - event.levds_scnctl_36c6_stateless_programmable_switch_1
+    - event.mudroom_landing_controller_button_1
     trigger: state
     id: button_1
   - entity_id:
-    - event.levds_scnctl_36c6_stateless_programmable_switch_2
+    - event.mudroom_landing_controller_button_2
     trigger: state
     id: button_2
   - entity_id:
-    - event.levds_scnctl_36c6_stateless_programmable_switch_3
+    - event.mudroom_landing_controller_button_3
     trigger: state
     id: button_3
   - entity_id:
-    - switch.top_of_stairs_controller
+    - light.top_of_stairs_controller
     trigger: state
     id: button_4
   conditions:
@@ -1193,19 +1193,19 @@
   description: Different actions for each button
   triggers:
   - entity_id:
-    - event.bens_office_button_1
+    - event.ben_s_office_button_1
     trigger: state
     id: button_1
   - entity_id:
-    - event.bens_office_button_2
+    - event.ben_s_office_button_2
     trigger: state
     id: button_2
   - entity_id:
-    - event.bens_office_button_3
+    - event.ben_s_office_button_3
     trigger: state
     id: button_3
   - entity_id:
-    - switch.bens_office_light
+    - light.bens_office
     trigger: state
     id: button_4
   conditions:
@@ -1348,19 +1348,19 @@
   description: Different actions for each button
   triggers:
   - entity_id:
-    - event.molly_s_office_stateless_programmable_switch_1
+    - event.mollys_office_controller_button_1
     trigger: state
     id: button_1
   - entity_id:
-    - event.molly_s_office_stateless_programmable_switch_2
+    - event.mollys_office_controller_button_2
     trigger: state
     id: button_2
   - entity_id:
-    - event.molly_s_office_stateless_programmable_switch_3
+    - event.mollys_office_controller_button_3
     trigger: state
     id: button_3
   - entity_id:
-    - switch.mollys_office_light
+    - light.mollys_office_controller
     trigger: state
     id: button_4
   conditions:

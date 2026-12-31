@@ -250,3 +250,53 @@ primary_suite_journalling_mode:
       - light.bedside_lamp_north
       - light.bookshelf_light
   description: ''
+spotify_on_tv:
+  alias: Spotify on TV
+  sequence:
+  - repeat:
+      sequence:
+      - action: wake_on_lan.send_magic_packet
+        data:
+          mac: 1c:af:4a:2d:71:be
+          broadcast_address: 192.168.0.255
+      - delay: 00:00:01
+      - action: rest_command.tv_info
+        response_variable: info
+        continue_on_error: true
+      until: '{{ (info is defined and info.content | string is search(''PowerState[^a-z]+on''))
+        or repeat.index >= 15 }}'
+  - repeat:
+      sequence:
+      - action: rest_command.tv_open_spotify
+        continue_on_error: true
+      - delay: 00:00:01
+      - action: rest_command.tv_spotify_status
+        response_variable: app
+        continue_on_error: true
+      until: '{{ (app is defined and app.content | string is search(''visible[^a-z]+true'',
+        ignorecase=true)) or repeat.index >= 8 }}'
+  - repeat:
+      sequence:
+      - action: homeassistant.reload_config_entry
+        target:
+          entity_id: media_player.spotify_ben_weibel
+      - delay: 00:00:01
+      - if: '{{ not is_state_attr(''media_player.spotify_ben_weibel'', ''source'',
+          ''Living Room TV'') }}'
+        then:
+        - action: media_player.select_source
+          target:
+            entity_id: media_player.spotify_ben_weibel
+          data:
+            source: Living Room TV
+          continue_on_error: true
+        - delay: 00:00:01
+      - if: '{{ not is_state(''media_player.spotify_ben_weibel'', ''playing'') }}'
+        then:
+        - action: media_player.media_play
+          target:
+            entity_id: media_player.spotify_ben_weibel
+          continue_on_error: true
+        - delay: 00:00:01
+      until: '{{ (is_state(''media_player.spotify_ben_weibel'', ''playing'') and is_state_attr(''media_player.spotify_ben_weibel'',
+        ''source'', ''Living Room TV'')) or repeat.index >= 10 }}'

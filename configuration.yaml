@@ -43,3 +43,19 @@ template:
           - action: homeassistant.turn_off
             target:
               entity_id: group.holiday_lights
+
+wake_on_lan:
+
+rest_command:
+  tv_open_spotify:
+    url: http://192.168.0.34:8001/api/v2/applications/3201606009684
+    method: post
+    timeout: 3
+  tv_info:
+    url: http://192.168.0.34:8001/api/v2/
+    method: get
+    timeout: 2
+  tv_spotify_status:
+    url: http://192.168.0.34:8001/api/v2/applications/3201606009684
+    method: get
+    timeout: 2

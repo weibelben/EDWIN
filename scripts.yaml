@@ -265,22 +265,17 @@ spotify_on_tv:
         continue_on_error: true
       until: '{{ (info is defined and info.content | string is search(''PowerState[^a-z]+on''))
         or repeat.index >= 15 }}'
+  - action: rest_command.tv_open_spotify
+    continue_on_error: true
   - repeat:
       sequence:
-      - action: rest_command.tv_open_spotify
-        continue_on_error: true
-      - delay: 00:00:01
-      - action: rest_command.tv_spotify_status
-        response_variable: app
-        continue_on_error: true
-      until: '{{ (app is defined and app.content | string is search(''visible[^a-z]+true'',
-        ignorecase=true)) or repeat.index >= 8 }}'
-  - repeat:
-      sequence:
+      - if: '{{ repeat.index == 4 }}'
+        then:
+        - action: rest_command.tv_open_spotify
+          continue_on_error: true
       - action: homeassistant.reload_config_entry
         target:
           entity_id: media_player.spotify_ben_weibel
-      - delay: 00:00:01
       - if: '{{ not is_state_attr(''media_player.spotify_ben_weibel'', ''source'',
           ''Living Room TV'') }}'
         then:
@@ -290,7 +285,7 @@ spotify_on_tv:
           data:
             source: Living Room TV
           continue_on_error: true
-        - delay: 00:00:01
+      - delay: 00:00:01
       - if: '{{ not is_state(''media_player.spotify_ben_weibel'', ''playing'') }}'
         then:
         - action: media_player.media_play
@@ -299,4 +294,4 @@ spotify_on_tv:
           continue_on_error: true
         - delay: 00:00:01
       until: '{{ (is_state(''media_player.spotify_ben_weibel'', ''playing'') and is_state_attr(''media_player.spotify_ben_weibel'',
-        ''source'', ''Living Room TV'')) or repeat.index >= 10 }}'
+        ''source'', ''Living Room TV'')) or repeat.index >= 12 }}'
